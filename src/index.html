@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Bureau</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⬛</span>
+          <span class="logo-text">Terminal Bureau</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="welcome">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-section="color-themes">
+          <span class="nav-icon">🎨</span>
+          <span class="nav-label">Color Themes</span>
+        </button>
+        <button class="nav-item" data-section="custom-commands">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Custom Commands</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="version">v0.1.0</span>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content">
+
+      <!-- Welcome Section -->
+      <section class="section active" id="welcome">
+        <div class="welcome">
+          <div class="welcome-icon">⬛</div>
+          <h1 class="welcome-title">Terminal Bureau</h1>
+          <p class="welcome-subtitle">Your visual manager for GNOME Terminal customization</p>
+          <div class="feature-cards">
+            <div class="feature-card" onclick="navigate('color-themes')">
+              <span class="feature-icon">🎨</span>
+              <h3>Color Themes</h3>
+              <p>Change your terminal's color palette with one click</p>
+              <span class="feature-badge coming-soon">Coming Soon</span>
+            </div>
+            <div class="feature-card" onclick="navigate('custom-commands')">
+              <span class="feature-icon">⚡</span>
+              <h3>Custom Commands</h3>
+              <p>Save and manage your favourite terminal commands</p>
+              <span class="feature-badge coming-soon">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Color Themes Section -->
+      <section class="section" id="color-themes">
+        <div class="section-header">
+          <h2>🎨 Color Themes</h2>
+          <p class="section-desc">Manage and apply color themes to your GNOME Terminal</p>
+        </div>
+        <div class="placeholder">
+          <span class="placeholder-icon">🎨</span>
+          <h3>Color Themes</h3>
+          <p>This feature is under construction.<br/>Soon you'll be able to browse and apply terminal color themes here.</p>
+        </div>
+      </section>
+
+      <!-- Custom Commands Section -->
+      <section class="section" id="custom-commands">
+        <div class="section-header">
+          <h2>⚡ Custom Commands</h2>
+          <p class="section-desc">Save, organize, and quickly run your custom terminal commands</p>
+        </div>
+        <div class="placeholder">
+          <span class="placeholder-icon">⚡</span>
+          <h3>Custom Commands</h3>
+          <p>This feature is under construction.<br/>Soon you'll be able to manage your saved commands in a table here.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

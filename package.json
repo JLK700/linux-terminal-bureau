@@ -1,0 +1,12 @@
+{
+  "name": "linux-terminal-bureau",
+  "version": "0.1.0",
+  "description": "Visual manager for Ubuntu terminal customization",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.7.5"
+  }
+}
