@@ -8,6 +8,7 @@ function createWindow() {
     minWidth: 800,
     minHeight: 600,
     title: 'Terminal Bureau',
+    autoHideMenuBar: true,
     backgroundColor: '#1e1e2e',
     webPreferences: {
       nodeIntegration: true,
