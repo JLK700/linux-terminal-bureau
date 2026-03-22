@@ -58,7 +58,6 @@
               <span class="feature-icon">⚡</span>
               <h3>Custom Commands</h3>
               <p>Save and manage your favourite terminal commands</p>
-              <span class="feature-badge coming-soon">Coming Soon</span>
             </div>
           </div>
         </div>
@@ -81,16 +80,76 @@
       <section class="section" id="custom-commands">
         <div class="section-header">
           <h2>⚡ Custom Commands</h2>
-          <p class="section-desc">Save, organize, and quickly run your custom terminal commands</p>
+          <p class="section-desc">Create shortcuts that expand to full terminal commands</p>
         </div>
-        <div class="placeholder">
-          <span class="placeholder-icon">⚡</span>
-          <h3>Custom Commands</h3>
-          <p>This feature is under construction.<br/>Soon you'll be able to manage your saved commands in a table here.</p>
+
+        <div class="commands-toolbar">
+          <button class="btn btn-primary" id="open-add-modal">+ Add Command</button>
+        </div>
+
+        <div class="commands-body">
+          <div class="commands-empty hidden" id="commands-empty">
+            <span class="commands-empty-icon">⚡</span>
+            <p>No custom commands yet. Click <strong>+ Add Command</strong> to get started.</p>
+          </div>
+
+          <table class="commands-table hidden" id="commands-table">
+            <thead>
+              <tr>
+                <th>Shortcut</th>
+                <th>Full Command</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="commands-tbody">
+              <!-- rows injected by renderer.js -->
+            </tbody>
+          </table>
         </div>
       </section>
 
     </main>
+  </div>
+
+  <!-- Add Command Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Custom Command</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="input-shortcut">Shortcut</label>
+          <input
+            type="text"
+            id="input-shortcut"
+            class="form-input"
+            placeholder="e.g. csp"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <span class="form-hint">The alias you'll type in your terminal.</span>
+        </div>
+        <div class="form-group">
+          <label for="input-command">Full Command</label>
+          <input
+            type="text"
+            id="input-command"
+            class="form-input"
+            placeholder="e.g. claude --dangerously-skip-permissions"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <span class="form-hint">The full command that will be executed.</span>
+        </div>
+        <div class="modal-error hidden" id="modal-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-save">Save Command</button>
+      </div>
+    </div>
   </div>
 
   <script src="renderer.js"></script>
